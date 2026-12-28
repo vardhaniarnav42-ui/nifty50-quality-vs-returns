@@ -126,8 +126,8 @@ The interactive Power BI report consists of three pages.
 
 ## Dashboard and Visualization
 
-- [Power BI Dashboard (.pbix)](nifty50.pbix)
-- [Dashboard PDF Preview](nifty50_Dashboard.pdf)
+- [Power BI Dashboard (.pbix)](nift50.pbix)
+- [Dashboard PDF Preview](nift50_Dashboard.pdf)
 - [Python Analysis Notebook](Nifty50_quality_vs_return.ipynb)
 
 ### Quality vs Risk-Adjusted Returns
