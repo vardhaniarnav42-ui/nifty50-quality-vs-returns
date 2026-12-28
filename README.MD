@@ -1,35 +1,199 @@
-Do Financially Strong Companies Give Better Risk-Adjusted Returns? A Nifty 50 Analysis (2021-2026)
-Business question
-Do financially strong companies actually deliver better risk-adjusted returns? Using the Nifty 50 over 2021-2026, which stocks combined strong fundamentals with strong returns, and which were underdelivering or rewarded more than their fundamentals suggest?
-One-line answer
-There is only a weak positive link. The correlation between a company's Quality Score and its Sharpe ratio is about 0.18, so quality explains very little of the difference in risk-adjusted returns over this period.
-Data
-• Stock list: Nifty 50 constituents from the official NSE Indices CSV (includes BSE Ltd, which replaced Wipro on 30 September 2026).
-• Prices: Daily closing prices from Yahoo Finance via the yfinance library, January 2021 to December 2026 (about 1,460 trading days).
-• Fundamentals: P/E, ROE, debt to equity, profit margin, revenue growth and earnings growth, also pulled through yfinance.
-Method
-1.  Calculated daily returns for all 50 stocks, then annualized return (mean daily return x 252) and volatility (daily standard deviation x square root of 252).
-2.  Calculated the Sharpe ratio using a 7% risk-free rate assumption.
-3.  Built a Quality Score as the average percentile rank of four measures: ROE, profit margin, earnings growth, and low debt to equity (lower debt ranks higher). Stocks with a missing measure were scored on the remaining ones.
-4.  Tested the relationship between Quality Score and Sharpe ratio using correlation.
-5.  Plotted a quadrant chart of Quality Score against Sharpe ratio, split at the median of each.
-6.  Built a Power BI dashboard with the scatter chart and headline figures.
-Key findings
-• Weak link: correlation between Quality Score and Sharpe is about 0.18. Higher-quality stocks did slightly better on average, but quality is not a strong predictor on its own.
-• BSE Ltd had the highest Sharpe ratio in the sample, driven largely by a very strong run-up in its share price.
-• InterGlobe Aviation (Indigo) scored low on quality but high on Sharpe, so the market rewarded it more than its fundamentals alone would suggest.
-• The average Sharpe ratio across the 50 stocks was about 0.49.
-Limitations
-• Survivorship bias: the analysis uses today's Nifty 50 list for the whole period, so companies that left the index earlier are not included.
-• One market cycle: five to six years captures a single cycle and may not hold in other periods.
-• Fundamentals are a snapshot: ratios come from current data, not from each year of the period.
-• Missing data: debt to equity is missing for 6 companies, P/E for 2 and earnings growth for 3. Banks and financial firms are not well measured by debt to equity.
-• Simple scoring: the Quality Score weights all four measures equally, which is a judgement call.
-• This is an analysis of past data, not investment advice.
-Repository contents
-• notebooks/ - Colab notebook with the full analysis
-• data/ - risk and return table and combined dataset
-• dashboard/ - Power BI dashboard file
-• quadrant_chart.png - Quality vs Sharpe quadrant chart
-Tools
-Python (pandas, yfinance, matplotlib), Google Colab, Power BI, GitHub.
+# NIFTY 50 – Fundamental Quality vs Risk-Adjusted Returns
+
+## Project Overview
+
+This project explores the relationship between the fundamental financial quality of NIFTY 50 companies and their historical risk-adjusted stock returns using Python and Power BI.
+
+The objective is to understand whether companies with stronger financial fundamentals exhibit better historical risk-adjusted performance.
+
+The project combines financial data collection, data cleaning, exploratory data analysis, statistical analysis and interactive dashboard development.
+
+## Tools & Technologies
+
+- Python
+- Pandas
+- Matplotlib
+- Yahoo Finance (yfinance)
+- Google Colab
+- Microsoft Power BI
+- Power Query
+- DAX
+- GitHub
+
+## Project Objectives
+
+- Collect historical stock prices and fundamental financial data for NIFTY 50 companies.
+- Calculate annualized returns, volatility and Sharpe ratios.
+- Develop a fundamental Quality Score using financial ratios.
+- Examine the relationship between fundamental quality and risk-adjusted returns.
+- Identify and handle missing financial data.
+- Present financial insights through interactive Power BI dashboards.
+
+## Methodology
+
+### 1. Data Collection
+
+Historical stock prices and available fundamental financial metrics were collected using the yfinance Python library.
+
+The dataset covers 50 companies from the selected NIFTY 50 constituent list.
+
+### 2. Data Cleaning
+
+- Identified missing fundamental values.
+- Combined historical performance metrics with fundamental financial data.
+- Excluded incomplete Quality Scores from correlation and quadrant analysis.
+- Prepared structured CSV datasets for Power BI visualization.
+
+### 3. Risk and Return Analysis
+
+The following financial metrics were calculated:
+
+| Metric | Calculation |
+|---|---|
+| Annualized Return | Average daily return × 252 |
+| Annualized Volatility | Daily return standard deviation × √252 |
+| Sharpe Ratio | (Annualized return − Risk-free rate) / Annualized volatility |
+
+A constant annual risk-free rate of 7% was assumed for the Sharpe ratio calculation.
+
+### 4. Fundamental Quality Score
+
+The Quality Score was constructed using percentile rankings of four fundamental metrics:
+
+- Return on Equity (ROE)
+- Profit Margin
+- Earnings Growth
+- Debt-to-Equity Ratio
+
+Higher profitability and earnings growth received higher rankings, while lower debt-to-equity ratios received higher rankings.
+
+The four rankings were equally weighted to calculate the overall Quality Score.
+
+### 5. Correlation Analysis
+
+Pearson and Spearman correlations were calculated to examine the relationship between Quality Score and Sharpe Ratio.
+
+Median reference lines were used to divide companies into four quadrants based on their relative fundamental quality and historical risk-adjusted performance.
+
+## Key Findings
+
+| Metric | Result |
+|---|---:|
+| Total Companies | 50 |
+| Valid Quality Scores | 41 |
+| Missing Quality Scores | 9 |
+| Quality Score Completeness | 82% |
+| Average Annualized Return | 21.80% |
+| Average Annualized Volatility | 28.09% |
+| Average Sharpe Ratio | 0.49 |
+| Pearson Correlation | 0.253 |
+| Spearman Correlation | 0.204 |
+
+The results indicate a weak positive association between fundamental quality and historical risk-adjusted returns.
+
+Higher fundamental quality does not necessarily guarantee better stock market performance. Other factors, including market conditions, valuation and industry characteristics, may influence returns.
+
+## Power BI Dashboard
+
+The interactive Power BI report consists of three pages.
+
+### Page 1 – Executive Overview
+
+- Total companies and data completeness KPIs
+- Quality Score vs Sharpe Ratio quadrant chart
+- Dynamic median reference lines
+- Top 10 companies by Quality Score
+
+### Page 2 – Risk & Return Analysis
+
+- Average annualized return
+- Average annualized volatility
+- Average Sharpe ratio
+- Risk vs return scatter chart
+- Top 10 companies by Sharpe ratio
+- Interactive company slicer
+- Company performance comparison table
+
+### Page 3 – Fundamental Analysis
+
+- Average Return on Equity
+- Average Profit Margin
+- Average Earnings Growth
+- Average P/E Ratio
+- Top 10 companies by ROE
+- Top 10 companies by Profit Margin
+- Fundamental financial metrics comparison table
+
+## Dashboard and Visualization
+
+- [Power BI Dashboard (.pbix)](nifty50_dashboard.pbix)
+- [Dashboard PDF Preview](nifty50_dashboard.pdf)
+- [Python Analysis Notebook](Nifty50_quality_vs_return.ipynb)
+
+### Quality vs Risk-Adjusted Returns
+
+![Quality vs Risk-Adjusted Returns](quadrant_chart.png)
+
+## Repository Structure
+
+| File | Description |
+|---|---|
+| Nifty50_quality_vs_return.ipynb | Python data collection and financial analysis |
+| ind_nifty50list.csv | NIFTY 50 constituent list |
+| combined_data.csv | Consolidated fundamental and performance dataset |
+| risk_return.csv | Calculated risk and return metrics |
+| quadrant_chart.png | Quality vs Sharpe Ratio visualization |
+| nifty50_dashboard.pbix | Interactive Power BI report |
+| nifty50_dashboard.pdf | Dashboard PDF preview |
+| README.MD | Project documentation |
+
+## How to Run the Project
+
+1. Download or clone this repository.
+2. Open the Python notebook in Google Colab or Jupyter Notebook.
+3. Install the required Python libraries:
+
+   `pip install yfinance pandas matplotlib`
+
+4. Ensure the constituent CSV file is available in the working directory.
+5. Execute the notebook cells sequentially.
+6. Open the Power BI dashboard using Microsoft Power BI Desktop.
+7. Update the CSV data source paths if required.
+
+## Project Limitations
+
+- Some companies have missing fundamental financial data.
+- Financial ratios may not be directly comparable across different industries.
+- The Quality Score uses equal weighting for the selected financial metrics.
+- A constant 7% risk-free rate is assumed.
+- Current fundamental metrics are compared against historical stock returns, which introduces potential look-ahead bias if interpreted as a historical investment strategy.
+- Using a selected current constituent list may introduce survivorship bias.
+- Correlation does not establish causation or predictive ability.
+- Yahoo Finance data availability and accuracy may vary.
+
+## Skills Demonstrated
+
+- Financial data collection
+- Data cleaning and transformation
+- Exploratory data analysis
+- Financial ratio analysis
+- Risk and return analysis
+- Statistical correlation analysis
+- Power Query and basic DAX
+- Interactive dashboard development
+- Data visualization and interpretation
+- GitHub project documentation
+
+## Conclusion
+
+This project demonstrates the application of data analytics and financial concepts to equity market research. It provides an exploratory comparison of company fundamentals and historical risk-adjusted performance through Python and Power BI.
+
+## Author
+
+**Arnav Vardhani**
+
+B.Com Student | Aspiring Data Analyst | Finance & Investment Enthusiast
+
+## Disclaimer
+
+This project is developed for educational and portfolio purposes only. It does not constitute investment advice.
