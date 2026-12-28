@@ -139,12 +139,11 @@ The interactive Power BI report consists of three pages.
 | File | Description |
 |---|---|
 | Nifty50_quality_vs_return.ipynb | Python data collection and financial analysis |
-| ind_nifty50list.csv | NIFTY 50 constituent list |
 | combined_data.csv | Consolidated fundamental and performance dataset |
 | risk_return.csv | Calculated risk and return metrics |
 | quadrant_chart.png | Quality vs Sharpe Ratio visualization |
-| nifty50_dashboard.pbix | Interactive Power BI report |
-| nifty50_dashboard.pdf | Dashboard PDF preview |
+| nift50.pbix | Interactive Power BI report |
+| nift50_dashboard.pdf | Dashboard PDF preview |
 | README.MD | Project documentation |
 
 ## How to Run the Project
